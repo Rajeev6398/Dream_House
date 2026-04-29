@@ -1,0 +1,47 @@
+.toast {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 24px;
+  border-radius: 14px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  max-width: 400px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+  animation: slideInRight 0.4s cubic-bezier(0.4,0,0.2,1) forwards;
+  backdrop-filter: blur(12px);
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(60px) scale(0.95); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+.toast-success {
+  background: rgba(15,27,45,0.95);
+  color: #fff;
+  border: 1px solid rgba(46,204,113,0.3);
+}
+
+.toast-error {
+  background: rgba(15,27,45,0.95);
+  color: #fff;
+  border: 1px solid rgba(231,76,60,0.3);
+}
+
+.toast-info {
+  background: rgba(15,27,45,0.95);
+  color: #fff;
+  border: 1px solid rgba(201,168,76,0.3);
+}
+
+.toast-icon { font-size: 1.1rem; flex-shrink: 0; }
+.toast-msg { line-height: 1.4; }
+
+@media (max-width: 480px) {
+  .toast { left: 16px; right: 16px; bottom: 20px; }
+}
